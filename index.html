@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>กติกาและกฎการเล่นบาสเกตบอลเบื้องต้น</title>
+<style>
+  :root{--bg:#fff7ed;--card:#ffffff;--text:#1f2937;--muted:#6b7280;--main:#ea580c;--dark:#9a3412;--line:#fed7aa;--ok:#16a34a;--bad:#dc2626}
+  @media (prefers-color-scheme: dark){
+    :root{--bg:#1c1410;--card:#2a1d16;--text:#f5ebe4;--muted:#b8a89c;--main:#fb923c;--dark:#fdba74;--line:#4a3426}
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Sarabun","Noto Sans Thai",Tahoma,sans-serif;background:var(--bg);color:var(--text);line-height:1.7}
+  header{background:linear-gradient(135deg,#ea580c,#9a3412);color:#fff;text-align:center;padding:48px 16px}
+  header h1{margin:0 0 8px;font-size:clamp(1.6rem,5vw,2.6rem)}
+  header p{margin:0;opacity:.9}
+  nav{position:sticky;top:0;z-index:10;background:var(--card);border-bottom:2px solid var(--line);display:flex;gap:4px;overflow-x:auto;padding:8px 12px}
+  nav a{white-space:nowrap;text-decoration:none;color:var(--text);padding:8px 14px;border-radius:999px;font-size:.95rem}
+  nav a:hover{background:var(--main);color:#fff}
+  main{max-width:960px;margin:0 auto;padding:16px}
+  section{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;margin:20px 0;scroll-margin-top:70px}
+  h2{margin-top:0;color:var(--main)}
+  h3{color:var(--dark)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+  .box{border:1px solid var(--line);border-radius:12px;padding:14px;text-align:center}
+  .box .big{font-size:2rem;font-weight:700;color:var(--main)}
+  table{width:100%;border-collapse:collapse}
+  th,td{border:1px solid var(--line);padding:8px 10px;text-align:left}
+  th{background:var(--main);color:#fff}
+  .tablewrap{overflow-x:auto}
+  .tip{background:var(--bg);border-left:5px solid var(--main);padding:10px 14px;border-radius:8px;margin:12px 0}
+  .video{position:relative;padding-top:56.25%;border-radius:12px;overflow:hidden;background:#000;margin:12px 0}
+  .video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .empty{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#ddd;text-align:center;padding:16px}
+  .tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+  button{font-family:inherit;font-size:1rem;cursor:pointer;border:1px solid var(--main);background:transparent;color:var(--main);padding:8px 16px;border-radius:10px}
+  button:hover,button.active{background:var(--main);color:#fff}
+  input[type=text]{width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;font-family:inherit;font-size:1rem;background:var(--bg);color:var(--text)}
+  .row{display:flex;gap:8px;flex-wrap:wrap}.row input{flex:1;min-width:200px}
+  details{border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:8px 0}
+  summary{cursor:pointer;font-weight:700;color:var(--dark)}
+  .opt{display:block;width:100%;text-align:left;margin:6px 0;color:var(--text);border-color:var(--line)}
+  .opt.correct{background:var(--ok);border-color:var(--ok);color:#fff}
+  .opt.wrong{background:var(--bad);border-color:var(--bad);color:#fff}
+  #result{font-size:1.2rem;font-weight:700;margin-top:12px}
+  footer{text-align:center;color:var(--muted);padding:24px 16px 40px;font-size:.9rem}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🏀 กติกาและกฎการเล่นบาสเกตบอลเบื้องต้น</h1>
+  <p>สื่อการเรียนรู้ออนไลน์ฟรี สำหรับนักเรียน | โครงงานนักเรียนชั้นมัธยมศึกษาปีที่ 6</p>
+</header>
+
+<nav>
+  <a href="#intro">แนะนำ</a>
+  <a href="#court">สนามและอุปกรณ์</a>
+  <a href="#rules">กติกาการเล่น</a>
+  <a href="#score">การให้คะแนน</a>
+  <a href="#violation">ผิดระเบียบ</a>
+  <a href="#foul">ฟาวล์</a>
+  <a href="#video">วิดีโอ</a>
+  <a href="#quiz">แบบทดสอบ</a>
+</nav>
+
+<main>
+
+<section id="intro">
+  <h2>บาสเกตบอลคืออะไร</h2>
+  <p>บาสเกตบอลเป็นกีฬาประเภททีม แข่งขันระหว่าง 2 ทีม ทีมละ 5 คนในสนาม เป้าหมายคือการโยนลูกบอลลงห่วงของฝ่ายตรงข้ามให้ได้คะแนนมากกว่า กีฬานี้คิดค้นโดย ดร.เจมส์ เนย์สมิธ ชาวแคนาดา ในปี ค.ศ. 1891 (พ.ศ. 2434)</p>
+  <div class="tip">📌 เนื้อหาในเว็บนี้อ้างอิงกติกาของสหพันธ์บาสเกตบอลนานาชาติ (FIBA) ซึ่งเป็นกติกาที่ใช้ในการแข่งขันระดับโรงเรียนและทีมชาติของไทย</div>
+</section>
+
+<section id="court">
+  <h2>สนามและอุปกรณ์</h2>
+  <div class="grid">
+    <div class="box"><div class="big">28 × 15 ม.</div>ขนาดสนามมาตรฐาน (ยาว × กว้าง)</div>
+    <div class="box"><div class="big">3.05 ม.</div>ความสูงของห่วงจากพื้น</div>
+    <div class="box"><div class="big">6.75 ม.</div>ระยะเส้น 3 คะแนน (FIBA)</div>
+    <div class="box"><div class="big">4.60 ม.</div>ความกว้างของเขตโทษ (ใต้ห่วง) </div>
+  </div>
+  <h3>ส่วนประกอบสำคัญของสนาม</h3>
+  <ul>
+    <li><b>เส้นข้างและเส้นหลัง</b> – เส้นรอบสนาม ลูกบอลหรือผู้เล่นแตะเส้นถือว่าออกนอกสนาม</li>
+    <li><b>เส้นกลางสนาม</b> – แบ่งสนามเป็นแดนหน้าและแดนหลัง</li>
+    <li><b>เขตโทษ (เขตกระดาน / The Key)</b> – พื้นที่สี่เหลี่ยมใต้ห่วง ผู้เล่นฝ่ายรุกอยู่ได้ไม่เกิน 3 วินาที</li>
+    <li><b>เส้นโยนโทษ</b> – ระยะ 5.80 เมตรจากกระดาน</li>
+    <li><b>เส้น 3 คะแนน</b> – เส้นโค้งรอบห่วง ยิงจากนอกเส้นได้ 3 คะแนน</li>
+  </ul>
+  <h3>ลูกบอล</h3>
+  <p>ชายใช้ลูกบอลเบอร์ 7 (เส้นรอบวง 74.9–78 ซม.) หญิงใช้ลูกบอลเบอร์ 6 (เส้นรอบวง 72.4–73.7 ซม.)</p>
+</section>
+
+<section id="rules">
+  <h2>กติกาการเล่นเบื้องต้น</h2>
+  <div class="tablewrap">
+  <table>
+    <tr><th>หัวข้อ</th><th>รายละเอียด</th></tr>
+    <tr><td>จำนวนผู้เล่น</td><td>ทีมละ 5 คนในสนาม สำรองได้ไม่เกิน 7 คน (รวมทีมละ 12 คน)</td></tr>
+    <tr><td>เวลาการแข่งขัน</td><td>4 ควอเตอร์ ควอเตอร์ละ 10 นาที</td></tr>
+    <tr><td>พักระหว่างควอเตอร์</td><td>ควอเตอร์ 1–2 และ 3–4 พัก 2 นาที / พักครึ่งเวลา 15 นาที</td></tr>
+    <tr><td>ต่อเวลาพิเศษ</td><td>ถ้าเสมอกัน ต่อเวลา 5 นาที จนกว่าจะมีผู้ชนะ</td></tr>
+    <tr><td>เริ่มเกม</td><td>กระโดดแย่งลูก (Jump Ball) ที่วงกลมกลางสนาม</td></tr>
+    <tr><td>ผู้ชนะ</td><td>ทีมที่ทำคะแนนรวมได้มากกว่าเมื่อหมดเวลา</td></tr>
+  </table>
+  </div>
+
+  <h3>การเคลื่อนที่พร้อมลูกบอล</h3>
+  <ul>
+    <li>เมื่อจะเดินหรือวิ่ง ต้อง <b>เลี้ยงลูก (Dribble)</b> เท่านั้น</li>
+    <li>การ <b>ส่งลูก (Pass)</b> ทำได้หลายแบบ เช่น ส่งอกสองมือ ส่งเด้งพื้น ส่งเหนือศีรษะ</li>
+    <li>การ <b>ยิงประตู (Shoot)</b> เช่น ยิงอยู่กับที่ ยิงกระโดด เลย์อัพ</li>
+  </ul>
+
+  <h3>ตำแหน่งผู้เล่น</h3>
+  <div class="grid">
+    <div class="box"><b>1. พอยต์การ์ด (PG)</b><br>ควบคุมจังหวะเกม เลี้ยงและส่งลูก</div>
+    <div class="box"><b>2. ชู้ตติ้งการ์ด (SG)</b><br>ยิงระยะไกล ทำคะแนน</div>
+    <div class="box"><b>3. สมอลล์ฟอร์เวิร์ด (SF)</b><br>เล่นได้รอบด้าน บุกและป้องกัน</div>
+    <div class="box"><b>4. พาวเวอร์ฟอร์เวิร์ด (PF)</b><br>เล่นใต้แป้น แย่งรีบาวด์</div>
+    <div class="box"><b>5. เซ็นเตอร์ (C)</b><br>ผู้เล่นตัวสูงใหญ่ คุมใต้แป้น</div>
+  </div>
+</section>
+
+<section id="score">
+  <h2>การให้คะแนน</h2>
+  <div class="grid">
+    <div class="box"><div class="big">1</div>คะแนน<br>ลูกโยนโทษ (Free Throw)</div>
+    <div class="box"><div class="big">2</div>คะแนน<br>ยิงจากในเส้น 3 คะแนน</div>
+    <div class="box"><div class="big">3</div>คะแนน<br>ยิงจากนอกเส้น 3 คะแนน</div>
+  </div>
+  <div class="tip">💡 ถ้าผู้เล่นเหยียบเส้น 3 คะแนนขณะยิง จะนับเป็น 2 คะแนน</div>
+</section>
+
+<section id="violation">
+  <h2>การทำผิดระเบียบ (Violation)</h2>
+  <p>การผิดระเบียบไม่ใช่ฟาวล์ ไม่มีการโยนโทษ แต่ฝ่ายตรงข้ามจะได้ <b>ส่งลูกเข้าเล่นจากข้างสนาม</b></p>
+  <details><summary>🚶 วิ่งสามก้าว (Traveling)</summary>เดินหรือวิ่งโดยถือลูกบอลเกิน 2 ก้าวโดยไม่เลี้ยงลูก</details>
+  <details><summary>✋ เลี้ยงสองจังหวะ (Double Dribble)</summary>เลี้ยงลูกแล้วหยุดจับลูกด้วยสองมือ แล้วกลับมาเลี้ยงอีก หรือเลี้ยงลูกด้วยสองมือพร้อมกัน</details>
+  <details><summary>⏱️ กติกาเวลา</summary>
+    <ul>
+      <li><b>24 วินาที</b> – ทีมที่ครองบอลต้องยิงให้ถึงห่วงภายใน 24 วินาที</li>
+      <li><b>8 วินาที</b> – ต้องนำบอลข้ามเส้นกลางสนามภายใน 8 วินาที</li>
+      <li><b>3 วินาที</b> – ผู้เล่นฝ่ายรุกอยู่ในเขตโทษได้ไม่เกิน 3 วินาที</li>
+      <li><b>5 วินาที</b> – ผู้เล่นที่ถูกป้องกันใกล้ชิดต้องเลี้ยง ส่ง หรือยิงภายใน 5 วินาที</li>
+    </ul>
+  </details>
+  <details><summary>↩️ ลูกกลับหลัง (Backcourt Violation)</summary>เมื่อนำบอลข้ามเส้นกลางสนามแล้ว ห้ามส่งหรือเลี้ยงกลับมาแดนหลังอีก</details>
+  <details><summary>🚫 ออกนอกสนาม (Out of Bounds)</summary>ผู้เล่นที่ถือบอลเหยียบเส้นหรือพื้นนอกเส้น หรือบอลสัมผัสเส้นหรือพื้นนอกสนาม</details>
+</section>
+
+<section id="foul">
+  <h2>การฟาวล์ (Foul)</h2>
+  <p>ฟาวล์คือการทำผิดกติกาโดยมีการ <b>สัมผัสตัวฝ่ายตรงข้ามที่ผิดกติกา</b></p>
+  <div class="tablewrap">
+  <table>
+    <tr><th>ประเภท</th><th>ความหมาย</th></tr>
+    <tr><td>ฟาวล์ส่วนตัว (Personal Foul)</td><td>สัมผัสตัวที่ผิดกติกา เช่น ผลัก ดึง ตีมือ ชน</td></tr>
+    <tr><td>ฟาวล์เทคนิค (Technical Foul)</td><td>พฤติกรรมไม่เหมาะสม เช่น พูดจาหยาบคาย โต้เถียงผู้ตัดสิน</td></tr>
+    <tr><td>ฟาวล์ผิดวินัย (Unsportsmanlike Foul)</td><td>ฟาวล์รุนแรงหรือไม่พยายามเล่นลูกบอล</td></tr>
+  </table>
+  </div>
+  <ul>
+    <li>ผู้เล่นที่ฟาวล์ครบ <b>5 ครั้ง</b> ต้องออกจากการแข่งขัน</li>
+    <li>เมื่อทีมฟาวล์ครบ <b>5 ครั้งในหนึ่งควอเตอร์</b> ฝ่ายตรงข้ามได้โยนโทษทุกครั้งที่ถูกฟาวล์</li>
+    <li>ถ้าถูกฟาวล์ขณะยิง ได้โยนโทษ 2 ครั้ง (หรือ 3 ครั้งถ้าอยู่นอกเส้น 3 คะแนน) ถ้ายิงลงจะได้โยนโทษเพิ่ม 1 ครั้ง</li>
+  </ul>
+</section>
+
+<section id="video">
+  <h2>🎬 วิดีโอประกอบการเรียน</h2>
+  <p>เลือกบทเรียนเพื่อดูวิดีโอ หรือวางลิงก์ YouTube ของตนเองในช่องด้านล่าง</p>
+
+  <div class="tabs" id="tabs"></div>
+  <div class="video" id="player"></div>
+  <p id="videoTitle" style="font-weight:700"></p>
+
+  <h3>วางลิงก์วิดีโอ YouTube</h3>
+  <div class="row">
+    <input type="text" id="ytLink" placeholder="วางลิงก์ เช่น https://www.youtube.com/watch?v=xxxxxxxxxxx">
+    <button onclick="playCustom()">เล่นวิดีโอ</button>
+  </div>
+  <p id="ytMsg" style="color:var(--bad);margin:6px 0 0"></p>
+</section>
+
+<section id="quiz">
+  <h2>📝 แบบทดสอบความรู้</h2>
+  <p>ตอบคำถามทั้งหมด 8 ข้อ กดเลือกคำตอบแล้วระบบจะเฉลยทันที</p>
+  <div id="quizBox"></div>
+  <div id="result"></div>
+  <button onclick="startQuiz()" style="margin-top:10px">🔄 เริ่มทำใหม่</button>
+</section>
+
+</main>
+
+<footer>
+  จัดทำโดย: [ชื่อ-นามสกุล] ชั้น ม.6/[..] เลขที่ [..] | โรงเรียน[ชื่อโรงเรียน]<br>
+  ครูที่ปรึกษาโครงงาน: [ชื่อครู] | อ้างอิง: กติกาบาสเกตบอล FIBA
+</footer>
+
+<script>
+/* ===== 1) รายการวิดีโอ: แก้ตรงนี้เพื่อใส่วิดีโอของตัวเอง =====
+   id = รหัสท้ายลิงก์ YouTube (ตัวอย่าง youtube.com/watch?v=ABC123xyz00 → id คือ ABC123xyz00)
+   ถ้ายังไม่มี ปล่อยเป็น "" ไว้ได้ */
+const videos = [
+  { title: "บทที่ 1: ภาพรวมกติกาบาสเกตบอล", id: "" },
+  { title: "บทที่ 2: การเลี้ยงลูกและการวิ่งสามก้าว", id: "" },
+  { title: "บทที่ 3: การฟาวล์และการโยนโทษ", id: "" },
+  { title: "บทที่ 4: ตัวอย่างสถานการณ์ในเกมจริง", id: "" }
+];
+
+const tabs = document.getElementById("tabs");
+const player = document.getElementById("player");
+const vTitle = document.getElementById("videoTitle");
+
+function showVideo(id, title, btn){
+  document.querySelectorAll("#tabs button").forEach(b => b.classList.remove("active"));
+  if(btn) btn.classList.add("active");
+  vTitle.textContent = title;
+  if(!id){
+    player.innerHTML = '<div class="empty">ยังไม่ได้ใส่วิดีโอ<br>แก้ค่า id ในโค้ด หรือวางลิงก์ YouTube ด้านล่าง</div>';
+    return;
+  }
+  player.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + id +
+    '" title="' + title + '" allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';
+}
+
+videos.forEach((v, i) => {
+  const b = document.createElement("button");
+  b.textContent = "บทที่ " + (i + 1);
+  b.onclick = () => showVideo(v.id, v.title, b);
+  tabs.appendChild(b);
+});
+showVideo(videos[0].id, videos[0].title, tabs.firstChild);
+
+function getYouTubeId(url){
+  const m = url.match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([A-Za-z0-9_-]{11})/);
+  return m ? m[1] : null;
+}
+function playCustom(){
+  const id = getYouTubeId(document.getElementById("ytLink").value.trim());
+  const msg = document.getElementById("ytMsg");
+  if(!id){ msg.textContent = "ลิงก์ไม่ถูกต้อง กรุณาวางลิงก์ YouTube อีกครั้ง"; return; }
+  msg.textContent = "";
+  showVideo(id, "วิดีโอที่คุณเลือก", null);
+}
+
+/* ===== 2) แบบทดสอบ: เพิ่มหรือแก้คำถามได้ที่นี่ (a = ลำดับคำตอบที่ถูก เริ่มจาก 0) ===== */
+const questions = [
+  { q: "ในสนามบาสเกตบอล แต่ละทีมมีผู้เล่นกี่คน", o: ["3 คน","5 คน","7 คน","11 คน"], a: 1 },
+  { q: "ห่วงบาสเกตบอลสูงจากพื้นเท่าไร", o: ["2.50 เมตร","2.85 เมตร","3.05 เมตร","3.50 เมตร"], a: 2 },
+  { q: "การยิงจากนอกเส้น 3 คะแนนและลงห่วง ได้กี่คะแนน", o: ["1 คะแนน","2 คะแนน","3 คะแนน","4 คะแนน"], a: 2 },
+  { q: "การถือบอลแล้วเดินเกิน 2 ก้าวโดยไม่เลี้ยงลูก เรียกว่าอะไร", o: ["ฟาวล์เทคนิค","วิ่งสามก้าว (Traveling)","ออกนอกสนาม","ลูกกลับหลัง"], a: 1 },
+  { q: "ทีมที่ครองบอลต้องยิงให้ถึงห่วงภายในกี่วินาที (FIBA)", o: ["8 วินาที","14 วินาที","24 วินาที","30 วินาที"], a: 2 },
+  { q: "ผู้เล่นฟาวล์ครบกี่ครั้งต้องออกจากการแข่งขัน (FIBA)", o: ["3 ครั้ง","4 ครั้ง","5 ครั้ง","6 ครั้ง"], a: 2 },
+  { q: "การแข่งขันบาสเกตบอลมาตรฐาน FIBA มีกี่ควอเตอร์ ควอเตอร์ละกี่นาที", o: ["2 ครึ่ง ครึ่งละ 20 นาที","4 ควอเตอร์ ควอเตอร์ละ 10 นาที","4 ควอเตอร์ ควอเตอร์ละ 12 นาที","3 ควอเตอร์ ควอเตอร์ละ 15 นาที"], a: 1 },
+  { q: "ผู้เล่นฝ่ายรุกอยู่ในเขตโทษได้นานสุดกี่วินาที", o: ["3 วินาที","5 วินาที","8 วินาที","10 วินาที"], a: 0 }
+];
+
+let score = 0, answered = 0;
+function startQuiz(){
+  score = 0; answered = 0;
+  document.getElementById("result").textContent = "";
+  const box = document.getElementById("quizBox");
+  box.innerHTML = "";
+  questions.forEach((item, qi) => {
+    const wrap = document.createElement("div");
+    wrap.innerHTML = "<h3>ข้อ " + (qi + 1) + ". " + item.q + "</h3>";
+    item.o.forEach((text, oi) => {
+      const b = document.createElement("button");
+      b.className = "opt";
+      b.textContent = String.fromCharCode(65 + oi) + ". " + text;
+      b.onclick = () => choose(wrap, b, oi, item.a);
+      wrap.appendChild(b);
+    });
+    box.appendChild(wrap);
+  });
+}
+function choose(wrap, btn, picked, correct){
+  const btns = wrap.querySelectorAll(".opt");
+  if(btns[0].disabled) return;
+  btns.forEach(b => b.disabled = true);
+  btns[correct].classList.add("correct");
+  if(picked === correct){ score++; } else { btn.classList.add("wrong"); }
+  answered++;
+  if(answered === questions.length){
+    const pct = Math.round(score / questions.length * 100);
+    let comment = pct >= 80 ? "ยอดเยี่ยม! 🏆" : pct >= 50 ? "ดีมาก ทบทวนอีกนิดนะ 👍" : "ลองอ่านเนื้อหาอีกรอบแล้วทำใหม่ 💪";
+    document.getElementById("result").textContent = "คะแนนของคุณ: " + score + " / " + questions.length + " (" + pct + "%) " + comment;
+  }
+}
+startQuiz();
+</script>
+</body>
+</html>
