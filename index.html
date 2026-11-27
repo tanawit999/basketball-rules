@@ -31,6 +31,7 @@
   .tip{background:var(--bg);border-left:5px solid var(--main);padding:10px 14px;border-radius:8px;margin:12px 0}
   .video{position:relative;padding-top:56.25%;border-radius:12px;overflow:hidden;background:#000;margin:12px 0}
   .video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .video video{position:absolute;inset:0;width:100%;height:100%;background:#000}
   .empty{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#ddd;text-align:center;padding:16px}
   .tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
   button{font-family:inherit;font-size:1rem;cursor:pointer;border:1px solid var(--main);background:transparent;color:var(--main);padding:8px 16px;border-radius:10px}
@@ -214,7 +215,7 @@
 
 <section id="video">
   <h2>🎬 วิดีโอประกอบการเรียน</h2>
-  <p>เลือกบทเรียนเพื่อดูวิดีโอ หรือวางลิงก์ YouTube ของตนเองในช่องด้านล่าง</p>
+  <p>เลือกบทเรียนเพื่อดูวิดีโอ หรือวางลิงก์ YouTube / เลือกไฟล์วิดีโอจากเครื่องในช่องด้านล่าง</p>
 
   <div class="tabs" id="tabs"></div>
   <div class="video" id="player"></div>
@@ -226,6 +227,10 @@
     <button onclick="playCustom()">เล่นวิดีโอ</button>
   </div>
   <p id="ytMsg" style="color:var(--bad);margin:6px 0 0"></p>
+
+  <h3>เปิดไฟล์วิดีโอจากเครื่อง</h3>
+  <input type="file" id="localVideo" accept="video/*">
+  <p style="color:var(--muted);font-size:.9rem">ไฟล์ที่เลือกจะเล่นได้เฉพาะในเครื่องของคุณ ไม่ถูกอัปโหลดขึ้นเว็บ</p>
 </section>
 
 <section id="quiz">
@@ -245,25 +250,31 @@
 
 <script>
 /* ===== 1) รายการวิดีโอ: แก้ตรงนี้เพื่อใส่วิดีโอของตัวเอง =====
-   id = รหัสท้ายลิงก์ YouTube (ตัวอย่าง youtube.com/watch?v=ABC123xyz00 → id คือ ABC123xyz00)
-   ถ้ายังไม่มี ปล่อยเป็น "" ไว้ได้ */
+   file = ชื่อไฟล์วิดีโอที่อัปโหลดไว้ใน GitHub (เช่น "lesson1.mp4") ต้องตรงกับชื่อไฟล์เป๊ะ
+   id   = รหัสวิดีโอ YouTube (ถ้าไม่ใช้ ปล่อยเป็น "")
+   ถ้ามีทั้ง file และ id จะเล่นจาก file ก่อน
+   ถ้ายังไม่มีทั้งคู่ ปล่อยเป็น "" ไว้ได้ */
 const videos = [
-  { title: "บทที่ 1: ภาพรวมกติกาบาสเกตบอล", id: "" },
-  { title: "บทที่ 2: การเลี้ยงลูกและการวิ่งสามก้าว", id: "" },
-  { title: "บทที่ 3: การฟาวล์และการโยนโทษ", id: "" },
-  { title: "บทที่ 4: ตัวอย่างสถานการณ์ในเกมจริง", id: "" }
+  { title: "บทที่ 1: ภาพรวมกติกาบาสเกตบอล", file: "", id: "" },
+  { title: "บทที่ 2: การเลี้ยงลูกและการวิ่งสามก้าว", file: "", id: "" },
+  { title: "บทที่ 3: การฟาวล์และการโยนโทษ", file: "", id: "" },
+  { title: "บทที่ 4: ตัวอย่างสถานการณ์ในเกมจริง", file: "", id: "" }
 ];
 
 const tabs = document.getElementById("tabs");
 const player = document.getElementById("player");
 const vTitle = document.getElementById("videoTitle");
 
-function showVideo(id, title, btn){
+function showVideo(id, title, btn, file){
   document.querySelectorAll("#tabs button").forEach(b => b.classList.remove("active"));
   if(btn) btn.classList.add("active");
   vTitle.textContent = title;
+  if(file){
+    player.innerHTML = '<video controls preload="metadata" playsinline><source src="' + file + '" type="video/mp4">เบราว์เซอร์ไม่รองรับวิดีโอ</video>';
+    return;
+  }
   if(!id){
-    player.innerHTML = '<div class="empty">ยังไม่ได้ใส่วิดีโอ<br>แก้ค่า id ในโค้ด หรือวางลิงก์ YouTube ด้านล่าง</div>';
+    player.innerHTML = '<div class="empty">ยังไม่ได้ใส่วิดีโอ<br>แก้ค่า file หรือ id ในโค้ด หรือวางลิงก์ YouTube ด้านล่าง</div>';
     return;
   }
   player.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + id +
@@ -273,10 +284,10 @@ function showVideo(id, title, btn){
 videos.forEach((v, i) => {
   const b = document.createElement("button");
   b.textContent = "บทที่ " + (i + 1);
-  b.onclick = () => showVideo(v.id, v.title, b);
+  b.onclick = () => showVideo(v.id, v.title, b, v.file);
   tabs.appendChild(b);
 });
-showVideo(videos[0].id, videos[0].title, tabs.firstChild);
+showVideo(videos[0].id, videos[0].title, tabs.firstChild, videos[0].file);
 
 function getYouTubeId(url){
   const m = url.match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([A-Za-z0-9_-]{11})/);
@@ -287,8 +298,17 @@ function playCustom(){
   const msg = document.getElementById("ytMsg");
   if(!id){ msg.textContent = "ลิงก์ไม่ถูกต้อง กรุณาวางลิงก์ YouTube อีกครั้ง"; return; }
   msg.textContent = "";
-  showVideo(id, "วิดีโอที่คุณเลือก", null);
+  showVideo(id, "วิดีโอที่คุณเลือก", null, "");
 }
+
+document.getElementById("localVideo").addEventListener("change", function(){
+  const f = this.files[0];
+  if(!f) return;
+  const url = URL.createObjectURL(f);
+  document.querySelectorAll("#tabs button").forEach(b => b.classList.remove("active"));
+  player.innerHTML = '<video controls playsinline src="' + url + '"></video>';
+  vTitle.textContent = f.name;
+});
 
 /* ===== สนามแบบโต้ตอบ (1 เมตร = 30 พิกเซลในภาพ) ===== */
 const court = document.getElementById("court");
